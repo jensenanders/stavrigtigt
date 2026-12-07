@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stav Rigtigt – lær danske endelser</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Stav Rigtigt ✏️</h1>
+  <p class="sub">Vælg den rigtige endelse og saml point.</p>
+
+  <section id="start" class="card">
+    <p>Du har 3 liv. Hvert rigtigt svar giver point, og en stime af rigtige svar giver bonus.</p>
+    <button id="startBtn" class="primary">Start spillet</button>
+    <p class="best">Rekord: <span id="best">0</span></p>
+  </section>
+
+  <section id="game" class="card hidden">
+    <div class="stats">
+      <span>Point: <b id="score">0</b></span>
+      <span>Stime: <b id="streak">0</b></span>
+      <span id="lives">❤️❤️❤️</span>
+    </div>
+    <p id="sentence" class="sentence"></p>
+    <div id="options" class="options"></div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+    <button id="nextBtn" class="primary hidden">Næste</button>
+  </section>
+
+  <section id="end" class="card hidden">
+    <h2>Spillet er slut</h2>
+    <p>Du fik <b id="finalScore">0</b> point.</p>
+    <button id="againBtn" class="primary">Spil igen</button>
+  </section>
+</main>
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
