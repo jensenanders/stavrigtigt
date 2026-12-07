@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#0b0f2e">
+<title>Rumjagt – Stav Rigtigt</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hudrow">
+    <button id="pauseBtn" class="icon" aria-label="Pause">❚❚</button>
+    <div id="hearts"></div>
+    <div id="progress"><div id="progressFill"></div></div>
+    <div id="score">0</div>
+  </div>
+  <div id="sentence"></div>
+  <div id="combo"></div>
+</div>
+
+<!-- Menu -->
+<section id="menu" class="screen">
+  <div class="logo">RUM<span>JAGT</span></div>
+  <p class="tag">Skyd den rigtige endelse og red galaksen</p>
+  <div id="rank" class="rank"></div>
+  <button id="playBtn" class="big">SPIL</button>
+  <div class="row">
+    <button id="soundBtn" class="small">Lyd: til</button>
+    <button id="voiceBtn" class="small">Oplæsning: til</button>
+    <button id="helpBtn" class="small">Sådan spiller du</button>
+  </div>
+</section>
+
+<!-- Baneoversigt -->
+<section id="map" class="screen hidden">
+  <h2>Vælg en planet</h2>
+  <div id="planets"></div>
+  <button id="mapBack" class="small">Tilbage</button>
+</section>
+
+<!-- Briefing -->
+<section id="brief" class="screen hidden">
+  <div class="panel">
+    <div class="kicker">MISSION</div>
+    <h2 id="briefTitle"></h2>
+    <p id="briefRule" class="rule"></p>
+    <ul id="briefEx" class="examples"></ul>
+    <p id="briefTip" class="tip"></p>
+    <button id="briefGo" class="big">START</button>
+    <button id="briefBack" class="small">Tilbage</button>
+  </div>
+</section>
+
+<!-- Fejl-forklaring -->
+<section id="oops" class="screen dim hidden">
+  <div class="panel">
+    <div class="kicker bad" id="oopsKicker">UPS!</div>
+    <p class="say">Det hedder:</p>
+    <p id="oopsSentence" class="bigsentence"></p>
+    <p id="oopsWhy" class="tip"></p>
+    <button id="oopsGo" class="big">VIDERE</button>
+  </div>
+</section>
+
+<!-- Pause -->
+<section id="pause" class="screen dim hidden">
+  <div class="panel">
+    <h2>Pause</h2>
+    <button id="resumeBtn" class="big">FORTSÆT</button>
+    <button id="quitBtn" class="small">Til planeterne</button>
+  </div>
+</section>
+
+<!-- Slut -->
+<section id="done" class="screen dim hidden">
+  <div class="panel">
+    <div class="kicker" id="doneKicker"></div>
+    <h2 id="doneTitle"></h2>
+    <div id="doneStars" class="stars"></div>
+    <p id="doneText"></p>
+    <button id="doneNext" class="big">NÆSTE</button>
+    <button id="doneRetry" class="small">Prøv igen</button>
+    <button id="doneMap" class="small">Planeter</button>
+  </div>
+</section>
+
+<!-- Hjælp -->
+<section id="help" class="screen hidden">
+  <div class="panel">
+    <h2>Sådan spiller du</h2>
+    <ol class="helplist">
+      <li>Læs sætningen øverst. Der mangler en endelse.</li>
+      <li><b>Tryk</b> på meteoren med den rigtige endelse for at skyde.</li>
+      <li>Træk i raketten nederst for at flytte den.</li>
+      <li>Skyder du forkert, eller slipper den rigtige meteor forbi, mister du et hjerte.</li>
+      <li>Ram rigtigt mange gange i træk for at få combo og flere point.</li>
+    </ol>
+    <button id="helpBack" class="big">OK</button>
+  </div>
+</section>
+
+<script src="content.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
