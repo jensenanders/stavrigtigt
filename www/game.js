@@ -8,8 +8,15 @@ const label = (e) => (e === "" ? "ingen" : "-" + e);
 
 // ---------- Gemte data ----------
 const SAVE_KEY = "rumjagt-v1";
-const save = Object.assign({ unlocked: 0, stars: {}, sound: true, voice: true }, JSON.parse(localStorage.getItem(SAVE_KEY) || "{}"));
+const FALL_SPEED_PRESETS = [
+  { id: "slow", label: "langsom", mult: 0.8 },
+  { id: "normal", label: "normal", mult: 1 },
+  { id: "fast", label: "hurtig", mult: 1.25 },
+];
+const save = Object.assign({ unlocked: 0, stars: {}, sound: true, voice: true, fallSpeed: "normal" }, JSON.parse(localStorage.getItem(SAVE_KEY) || "{}"));
 const persist = () => localStorage.setItem(SAVE_KEY, JSON.stringify(save));
+if (!FALL_SPEED_PRESETS.some((p) => p.id === save.fallSpeed)) save.fallSpeed = "normal";
+const getFallSpeedPreset = () => FALL_SPEED_PRESETS.find((p) => p.id === save.fallSpeed) || FALL_SPEED_PRESETS[1];
 
 // ---------- Lyd (syntetiseret, ingen filer) ----------
 let ac = null;
@@ -150,7 +157,7 @@ function newWave() {
   const r = Math.min(lw * 0.36, H * 0.085, 78);
   const secs = level.boss ? 7.5 : Math.max(7, 11 - levelIndex * 0.6);
   const top = level.boss ? playTop + 95 : playTop;
-  const speed = (ship.y - top) / secs;
+  const speed = ((ship.y - top) / secs) * getFallSpeedPreset().mult;
   meteors = opts.map((o, i) => ({
     x: margin + lw * (i + 0.5) + rand(-lw * 0.08, lw * 0.08),
     y: top - r * 0.4 - rand(0, r * 1.6),
@@ -495,9 +502,22 @@ $("doneMap").onclick = () => { sfx.click(); toMap(); };
 function refreshToggles() {
   $("soundBtn").textContent = "Lyd: " + (save.sound ? "til" : "fra");
   $("voiceBtn").textContent = "Oplæsning: " + (save.voice ? "til" : "fra");
+  const speedText = "Hastighed: " + getFallSpeedPreset().label;
+  $("speedBtn").textContent = speedText;
+  const pauseSpeedBtn = $("speedPauseBtn");
+  if (pauseSpeedBtn) pauseSpeedBtn.textContent = speedText;
+}
+function cycleFallSpeed() {
+  const i = FALL_SPEED_PRESETS.findIndex((p) => p.id === save.fallSpeed);
+  save.fallSpeed = FALL_SPEED_PRESETS[(i + 1) % FALL_SPEED_PRESETS.length].id;
+  persist();
+  refreshToggles();
+  sfx.click();
 }
 $("soundBtn").onclick = () => { save.sound = !save.sound; persist(); refreshToggles(); sfx.click(); };
 $("voiceBtn").onclick = () => { save.voice = !save.voice; persist(); refreshToggles(); sfx.click(); };
+$("speedBtn").onclick = cycleFallSpeed;
+$("speedPauseBtn").onclick = cycleFallSpeed;
 document.addEventListener("visibilitychange", () => { if (document.hidden && (mode === "play" || mode === "resolve")) $("pauseBtn").onclick(); });
 
 addEventListener("resize", resize);

@@ -10,4 +10,4 @@ Rumjagt indsamler **ingen** personoplysninger.
 - Spillets fremskridt (stjerner og indstillinger) gemmes kun lokalt på enheden og slettes, når appen slettes.
 - Oplæsning sker med enhedens indbyggede stemme.
 
-Spørgsmål kan sendes til: [indsæt din e-mail]
+Spørgsmål kan sendes til: glasses_mine.0m@icloud.com
